@@ -14,6 +14,8 @@ interface Form {
   city: string;
   state: string;
   address: string;
+  upi_id: string;
+  upi_name: string;
   tagline: string;
   description: string;
   phone: string;
@@ -29,7 +31,7 @@ interface Form {
 const DEFAULT_PHOTO = "/img/lobby.webp";
 
 const blank = (nextOrder: number): Form => ({
-  mode: "create", slug: "", origSlug: "", name: "", city: "", state: "", address: "", tagline: "", description: "",
+  mode: "create", slug: "", origSlug: "", name: "", city: "", state: "", address: "", upi_id: "", upi_name: "", tagline: "", description: "",
   phone: "", lat: "", lng: "", photos: [], amenities: ["Wi-Fi", "Parking"],
   active: true, sort_order: String(nextOrder),
 });
@@ -42,7 +44,7 @@ const hotelPhotos = (h: AdminHotel): string[] => {
 };
 
 const fromHotel = (h: AdminHotel): Form => ({
-  mode: "update", slug: h.slug, origSlug: h.slug, name: h.name, city: h.city, state: h.state, address: h.address ?? "", tagline: h.tagline,
+  mode: "update", slug: h.slug, origSlug: h.slug, name: h.name, city: h.city, state: h.state, address: h.address ?? "", upi_id: h.upi_id ?? "", upi_name: h.upi_name ?? "", tagline: h.tagline,
   description: h.description, phone: h.phone, lat: h.lat === null ? "" : String(h.lat),
   lng: h.lng === null ? "" : String(h.lng), photos: hotelPhotos(h), amenities: h.amenities,
   active: h.active, sort_order: String(h.sort_order),
@@ -85,7 +87,7 @@ export default function HotelsTab({
     setErrors({});
     const payload: Record<string, unknown> = {
       mode: form.mode, slug: (form.mode === "update" ? form.origSlug : form.slug).trim(), name: form.name, city: form.city, state: form.state,
-      address: form.address, tagline: form.tagline, description: form.description, phone: form.phone,
+      address: form.address, upi_id: form.upi_id, upi_name: form.upi_name, tagline: form.tagline, description: form.description, phone: form.phone,
       lat: form.lat.trim(), lng: form.lng.trim(),
       image: form.photos[0] ?? DEFAULT_PHOTO, images: form.photos.slice(1), amenities: form.amenities,
       active: form.active,
@@ -186,6 +188,18 @@ export default function HotelsTab({
               <Label htmlFor="h-address" hint="exactly as on the Google Business Profile">Street address</Label>
               <input id="h-address" className={`${field} w-full`} maxLength={200} value={form.address} onChange={(e) => set({ address: e.target.value })} placeholder="12 Main Road, Area, City, State 600001" />
               <FieldError msg={errors.address} />
+            </div>
+            <div>
+              <Label htmlFor="h-upi" hint="payments for this hotel go here; empty = the default account">UPI ID</Label>
+              <input id="h-upi" className={`${field} w-full`} maxLength={80} value={form.upi_id} placeholder="hotelname@bank"
+                onChange={(e) => set({ upi_id: e.target.value.trim() })} />
+              <FieldError msg={errors.upi_id} />
+            </div>
+            <div>
+              <Label htmlFor="h-upi-name" hint="the payee name shown in the UPI app">Name on payment</Label>
+              <input id="h-upi-name" className={`${field} w-full`} maxLength={60} value={form.upi_name} placeholder="The Hill Bunk Heights"
+                onChange={(e) => set({ upi_name: e.target.value })} />
+              <FieldError msg={errors.upi_name} />
             </div>
             <div className="md:col-span-2">
               <Label htmlFor="h-tagline" hint="one short line">Tagline</Label>

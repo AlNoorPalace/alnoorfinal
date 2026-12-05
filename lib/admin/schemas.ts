@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { AMENITY_OPTIONS } from "../../data/hotels";
 import { isAllowedImageUrl } from "../images";
+import { isValidUpiId } from "../upi";
 
 const slug = z
   .string()
@@ -29,6 +30,13 @@ export const hotelSave = z
     city: z.string().trim().min(2, "Enter the city").max(60).optional(),
     state: z.string().trim().max(60).optional(),
     address: z.string().trim().max(200, "At most 200 characters").optional(),
+    /** Empty = use the site-wide default account. */
+    upi_id: z
+      .string()
+      .trim()
+      .refine((v) => v === "" || isValidUpiId(v), "Enter a valid UPI ID, like name@bank")
+      .optional(),
+    upi_name: z.string().trim().max(60, "At most 60 characters").optional(),
     tagline: z.string().trim().max(160).optional(),
     description: z.string().trim().max(1500).optional(),
     phone: z

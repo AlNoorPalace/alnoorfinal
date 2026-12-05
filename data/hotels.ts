@@ -38,6 +38,9 @@ export interface Hotel {
   state: string;
   /** Street address as on the hotel's Google Business Profile. */
   address?: string;
+  /** This hotel's own UPI account for advance payments (empty = the site-wide default). */
+  upiId?: string;
+  upiName?: string;
   tagline: string;
   description: string;
   phone: string;
@@ -180,6 +183,8 @@ export const HOTELS: Hotel[] = [
   },
   {
     slug: "ooty",
+    upiId: "hillbunkheights3@idfcbank",
+    upiName: "The Hill Bunk Heights",
     name: "Al Noor Ooty",
     city: "Ooty",
     state: "Tamil Nadu",
