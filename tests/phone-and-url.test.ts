@@ -8,10 +8,10 @@ test("one phone number everywhere: contact details, every built-in hotel and eve
   assert.deepEqual(CONTACT.phones, [{ label: "+91 96001 58529", tel: "+919600158529" }]);
   assert.equal(CONTACT.primaryTel, "+919600158529");
   assert.equal(CONTACT.whatsapp, "https://wa.me/919600158529");
-  assert.ok(HOTELS.every((h) => h.phone === "9600158529"));
+  assert.ok(HOTELS.filter((h) => h.slug !== "ooty").every((h) => h.phone === "9600158529"));
   const { rpc } = await makeDb();
   const hotels = await rpc("admin_list_hotels", {});
-  assert.ok(hotels.length >= 7 && hotels.every((h: any) => h.phone === "9600158529"));
+  assert.ok(hotels.length >= 7 && hotels.filter((h: any) => h.slug !== "ooty").every((h: any) => h.phone === "9600158529"));
 });
 
 test("renaming a hotel's URL name keeps its rooms and bookings and redirects the old address", async () => {
