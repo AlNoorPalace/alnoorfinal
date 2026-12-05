@@ -192,7 +192,7 @@ export const HOTELS: Hotel[] = [
     tagline: "A peaceful retreat in the Nilgiri hills",
     description:
       "Escape to the serene hills of Ooty. Surrounded by tea gardens and cool mountain air, this hotel is a peaceful retreat with every modern comfort for a delightful stay.",
-    phone: "9600158529",
+    phone: "7338966116",
     lat: 11.4102,
     lng: 76.695,
     image: "/img/pool-dusk.webp",
@@ -425,3 +425,16 @@ export const BUNDLED_ROOM_IMAGES: { src: string; label: string }[] = [1, 2, 3, 4
   src: `/img/room-${n}.webp`,
   label: `Room photo ${n}`,
 }));
+
+/**
+ * Call and WhatsApp details for a hotel: its own number if it has one that differs from the
+ * main number (Ooty, for example), otherwise the main number.
+ */
+export function contactFor(hotel?: Pick<Hotel, "phone"> | null) {
+  const digits = (hotel?.phone ?? "").replace(/\D/g, "").slice(-10);
+  const main = CONTACT.primaryTel.slice(-10);
+  if (digits.length !== 10 || digits === main) {
+    return { digits: main, tel: CONTACT.primaryTel, whatsapp: CONTACT.whatsapp, label: CONTACT.phones[0].label, own: false };
+  }
+  return { digits, tel: `+91${digits}`, whatsapp: `https://wa.me/91${digits}`, label: `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`, own: true };
+}

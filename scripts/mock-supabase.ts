@@ -24,6 +24,7 @@ const MIGRATIONS = [
   "supabase/migrations/20260106000000_hotel_address.sql",
   "supabase/migrations/20260107000000_phone_and_hotel_url.sql",
   "supabase/migrations/20260108000000_hotel_upi.sql",
+  "supabase/migrations/20260109000000_ooty_phone.sql",
 ];
 
 const PUBLIC_FUNCTIONS = new Set([

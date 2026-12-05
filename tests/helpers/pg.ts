@@ -10,6 +10,7 @@ export const MIGRATIONS = [
   "supabase/migrations/20260106000000_hotel_address.sql",
   "supabase/migrations/20260107000000_phone_and_hotel_url.sql",
   "supabase/migrations/20260108000000_hotel_upi.sql",
+  "supabase/migrations/20260109000000_ooty_phone.sql",
 ];
 
 /** Fresh in-memory Postgres with the real migrations applied (7 hotels, 19 room types). */

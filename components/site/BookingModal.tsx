@@ -13,7 +13,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { CONTACT, findHotel, formatINR } from "../../data/hotels";
+import { contactFor, findHotel, formatINR } from "../../data/hotels";
 import { useHotels } from "./HotelsContext";
 import { useBooking } from "./BookingContext";
 import { fmtLong, nightsBetween } from "./dates";
@@ -55,7 +55,7 @@ export default function BookingModal() {
   const hotel = findHotel(hotels, search.hotel);
   const nights = nightsBetween(search.checkIn, search.checkOut);
   const guests = search.adults + search.children;
-  const phoneLabel = CONTACT.phones[0].label;
+  const phoneLabel = contactFor(hotel).label;
 
   const [mode, setMode] = useState<Mode>("loading");
   const [options, setOptions] = useState<Option[]>([]);
@@ -405,7 +405,7 @@ export default function BookingModal() {
                           <button type="button" onClick={() => loadRooms()} className="bg-gold-gradient px-6 py-2.5 text-eyebrow font-semibold uppercase tracking-[0.14em] text-ink">
                             Try again
                           </button>
-                          <a href={`tel:${CONTACT.primaryTel}`} className="border border-gold/50 px-6 py-2.5 text-eyebrow font-semibold uppercase tracking-[0.14em] text-on-surface">
+                          <a href={`tel:${contactFor(hotel).tel}`} className="border border-gold/50 px-6 py-2.5 text-eyebrow font-semibold uppercase tracking-[0.14em] text-on-surface">
                             Call {phoneLabel}
                           </a>
                         </div>
@@ -589,7 +589,7 @@ export default function BookingModal() {
                           Thank you, {form.name.trim().split(" ")[0]}. We&apos;ve sent your request for {room?.name} at {hotel.name}. Our team will call you on {form.phone} to confirm your booking.
                         </p>
                         <div className="mt-8 flex gap-3">
-                          <a href={`tel:${CONTACT.primaryTel}`} className="flex items-center gap-2 border border-gold/50 px-6 py-3 text-eyebrow font-semibold uppercase tracking-[0.16em] text-on-surface transition-colors hover:bg-gold/10">
+                          <a href={`tel:${contactFor(hotel).tel}`} className="flex items-center gap-2 border border-gold/50 px-6 py-3 text-eyebrow font-semibold uppercase tracking-[0.16em] text-on-surface transition-colors hover:bg-gold/10">
                             <Phone size={14} className="text-gold" /> Call us
                           </a>
                           <button type="button" onClick={closeModal} className="bg-gold-gradient px-8 py-3 text-eyebrow font-semibold uppercase tracking-[0.16em] text-ink">Done</button>

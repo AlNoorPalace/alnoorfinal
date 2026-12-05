@@ -2,7 +2,8 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { CONTACT } from "../../data/hotels";
+import { contactFor } from "../../data/hotels";
+import { useHotels } from "./HotelsContext";
 import { useBooking } from "./BookingContext";
 
 const SHOW_AFTER_MS = 5000;
@@ -18,7 +19,7 @@ const safe = {
 };
 
 /** The WhatsApp chat link with the guest's enquiry already typed. */
-export function enquiryLink(v: { name: string; phone: string; message: string; page: string }): string {
+export function enquiryLink(v: { name: string; phone: string; message: string; page: string }, whatsapp: string = contactFor(null).whatsapp): string {
   const lines = [
     "Hello Al Noor, I'd like to enquire about a room.",
     `Name: ${v.name}`,
@@ -26,7 +27,7 @@ export function enquiryLink(v: { name: string; phone: string; message: string; p
     ...(v.message ? [`Message: ${v.message}`] : []),
     `Page: ${v.page}`,
   ];
-  return `${CONTACT.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return `${whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 /** Accepts a 10-digit Indian mobile number, with or without +91 / 0 in front. Returns the 10 digits or null. */
@@ -42,6 +43,7 @@ export function cleanPhone(input: string): string | null {
 export default function EnquiryPopup() {
   const { pathname, asPath } = useRouter();
   const { modalOpen, sheetOpen } = useBooking();
+  const hotels = useHotels();
   const busy = useRef(false);
   busy.current = modalOpen || sheetOpen;
 
@@ -103,7 +105,7 @@ export default function EnquiryPopup() {
       phone: `+91 ${phone}`,
       message: form.message.trim(),
       page: `${window.location.origin}${asPath.split("#")[0]}`,
-    });
+    }, contactFor(hotels.find((h) => h.slug === asPath.match(/^\/hotels\/([^/?#]+)/)?.[1])).whatsapp);
     (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "enquiry_whatsapp" });
     // Opened straight from the click so phones and browsers don't block it.
     const w = window.open(url, "_blank", "noopener,noreferrer");
