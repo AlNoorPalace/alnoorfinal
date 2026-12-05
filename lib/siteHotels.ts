@@ -1,6 +1,7 @@
 import { HOTELS, Hotel, RoomType } from "../data/hotels";
 import { getDb } from "./booking/db";
 import { isAllowedImageUrl, safeImage } from "./images";
+import { isValidUpiId } from "./upi";
 
 interface DbRoom {
   name: string;
@@ -17,6 +18,8 @@ interface DbHotel {
   city: string;
   state: string;
   address?: string;
+  upi_id?: string;
+  upi_name?: string;
   tagline: string;
   description: string;
   phone: string;
@@ -37,6 +40,8 @@ const toHotel = (h: DbHotel): Hotel => ({
   city: h.city,
   state: h.state ?? "",
   address: typeof h.address === "string" ? h.address : "",
+  upiId: typeof h.upi_id === "string" && isValidUpiId(h.upi_id) ? h.upi_id : "",
+  upiName: typeof h.upi_name === "string" ? h.upi_name : "",
   tagline: h.tagline ?? "",
   description: h.description ?? "",
   phone: h.phone ?? "",

@@ -1,8 +1,9 @@
 import { useRouter } from "next/router";
 import { Phone } from "lucide-react";
-import { CONTACT } from "../../data/hotels";
+import { contactFor } from "../../data/hotels";
+import { useHotels } from "./HotelsContext";
 
-const WHATSAPP_URL = `${CONTACT.whatsapp}?text=${encodeURIComponent("Hello Al Noor, I'd like to know about booking a room.")}`;
+const MESSAGE = "Hello Al Noor, I'd like to know about booking a room.";
 
 function WhatsAppIcon({ size = 26 }: { size?: number }) {
   return (
@@ -17,8 +18,13 @@ function WhatsAppIcon({ size = 26 }: { size?: number }) {
  * on phones and on desktop. On phones they sit above the bottom action bar.
  */
 export default function FloatingContact() {
-  const { pathname } = useRouter();
+  const { pathname, asPath } = useRouter();
+  const hotels = useHotels();
   if (pathname.startsWith("/admin")) return null;
+  // On a hotel's own page, call and WhatsApp go to that hotel's number if it has one (Ooty).
+  const slug = asPath.match(/^\/hotels\/([^/?#]+)/)?.[1];
+  const contact = contactFor(hotels.find((h) => h.slug === slug));
+  const whatsappUrl = `${contact.whatsapp}?text=${encodeURIComponent(MESSAGE)}`;
 
   // Round icon buttons (small footprint, so they cover as little of the page as possible).
   // On desktop a label slides out on hover or keyboard focus.
@@ -32,15 +38,15 @@ export default function FloatingContact() {
       data-testid="floating-contact"
     >
       <a
-        href={`tel:${CONTACT.primaryTel}`}
-        aria-label={`Call Al Noor on ${CONTACT.phones[0].label}`}
+        href={`tel:${contact.tel}`}
+        aria-label={`Call Al Noor on ${contact.label}`}
         className={`${base} bg-gold-gradient !text-ink`}
       >
         <Phone size={24} aria-hidden />
         <span className={tip} aria-hidden>Call us</span>
       </a>
       <a
-        href={WHATSAPP_URL}
+        href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Al Noor on WhatsApp"

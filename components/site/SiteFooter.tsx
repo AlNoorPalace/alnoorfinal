@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Mail, Phone } from "lucide-react";
-import { CONTACT, citiesOf, joinList } from "../../data/hotels";
+import { CONTACT, citiesOf, contactFor, joinList } from "../../data/hotels";
 import { useHotels } from "./HotelsContext";
 
 /** Collapsible on phones, always open (and not toggleable) from lg up. */
@@ -95,6 +95,15 @@ export default function SiteFooter() {
                     <Phone size={14} className="text-gold" />
                     <a href={`tel:${p.tel}`} className="transition-colors hover:text-gold-soft">
                       {p.label}
+                    </a>
+                  </li>
+                ))}
+                {/* Hotels with a number of their own (Ooty) */}
+                {hotels.filter((h) => contactFor(h).own).map((h) => (
+                  <li key={h.slug} className="flex items-center gap-3">
+                    <Phone size={14} className="text-gold" />
+                    <a href={`tel:${contactFor(h).tel}`} className="transition-colors hover:text-gold-soft">
+                      {h.city}: {contactFor(h).label}
                     </a>
                   </li>
                 ))}

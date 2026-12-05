@@ -8,6 +8,8 @@ import SiteFooter from "../components/site/SiteFooter";
 import type { GetStaticProps } from "next";
 import { CONTACT, Hotel, formatINR } from "../data/hotels";
 import UpiPay from "../components/site/UpiPay";
+import { upiAccountFor } from "../lib/upi";
+import { useHotels } from "../components/site/HotelsContext";
 import { todayIST } from "../lib/booking/config";
 import { SITE_REVALIDATE_SECONDS, getSiteHotels } from "../lib/siteHotels";
 
@@ -36,6 +38,7 @@ const fmt = (iso: string) => {
 };
 
 export default function ManageBooking() {
+  const hotels = useHotels();
   const [reference, setReference] = useState("");
   const [phone, setPhone] = useState("");
   const [booking, setBooking] = useState<FoundBooking | null>(null);
@@ -182,7 +185,7 @@ export default function ManageBooking() {
 
                 {booking.status === "confirmed" && booking.check_out >= todayIST() && (
                   <div className="flex justify-center border-t border-gold/20 p-5">
-                    <UpiPay amount={booking.total} reference={booking.reference} />
+                    <UpiPay amount={booking.total} reference={booking.reference} account={upiAccountFor(hotels.find((h) => h.slug === booking.hotel))} />
                   </div>
                 )}
 
