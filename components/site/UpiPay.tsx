@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Smartphone } from "lucide-react";
-import { minAdvance, parseAdvance, upiLink } from "../../lib/upi";
+import { UpiAccount, minAdvance, parseAdvance, upiLink } from "../../lib/upi";
 import { formatINR } from "../../data/hotels";
 
 /**
@@ -9,13 +9,13 @@ import { formatINR } from "../../data/hotels";
  * booking stays "pay at the hotel": we can't see the payment from here, so the
  * hotel matches it using the booking reference in the UPI note.
  */
-export default function UpiPay({ amount: total, reference }: { amount: number; reference: string }) {
+export default function UpiPay({ amount: total, reference, account }: { amount: number; reference: string; account?: UpiAccount }) {
   const min = minAdvance(total);
   const [text, setText] = useState(String(min));
   const [qr, setQr] = useState<string | null>(null);
 
   const parsed = parseAdvance(text, total);
-  const link = parsed.ok ? upiLink(parsed.amount, reference) : null;
+  const link = parsed.ok ? upiLink(parsed.amount, reference, account) : null;
 
   useEffect(() => {
     if (!link) {

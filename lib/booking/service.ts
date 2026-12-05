@@ -102,6 +102,8 @@ export interface AdminHotel {
   city: string;
   state: string;
   address: string;
+  upi_id: string;
+  upi_name: string;
   tagline: string;
   description: string;
   phone: string;

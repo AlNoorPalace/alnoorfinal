@@ -6,16 +6,32 @@ export const UPI = {
 
 const VALID_ID = /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9]{1,63}$/;
 
+export const isValidUpiId = (id: string) => VALID_ID.test(id);
+
+export interface UpiAccount {
+  id: string;
+  name: string;
+}
+
+/**
+ * The UPI account for a hotel's advance payments: the hotel's own account if it has one
+ * (set in the admin), otherwise the site-wide default above.
+ */
+export function upiAccountFor(hotel?: { upiId?: string; upiName?: string } | null): UpiAccount {
+  if (hotel?.upiId && isValidUpiId(hotel.upiId)) return { id: hotel.upiId, name: hotel.upiName?.trim() || UPI.name };
+  return { id: UPI.id, name: UPI.name };
+}
+
 /**
  * A UPI payment link (also what the QR code contains). Returns null for an
  * invalid UPI id or amount so we never show a QR that can't be paid.
  */
-export function upiLink(amountRupees: number, reference: string): string | null {
-  if (!VALID_ID.test(UPI.id) || !Number.isFinite(amountRupees) || amountRupees <= 0 || amountRupees > 1_000_000) return null;
+export function upiLink(amountRupees: number, reference: string, account: UpiAccount = UPI): string | null {
+  if (!VALID_ID.test(account.id) || !Number.isFinite(amountRupees) || amountRupees <= 0 || amountRupees > 1_000_000) return null;
   const note = `Booking ${reference}`.replace(/[^A-Za-z0-9 -]/g, "").slice(0, 50);
   const q = [
-    ["pa", UPI.id],
-    ["pn", UPI.name],
+    ["pa", account.id],
+    ["pn", account.name],
     ["am", amountRupees.toFixed(2)],
     ["cu", "INR"],
     ["tn", note],
