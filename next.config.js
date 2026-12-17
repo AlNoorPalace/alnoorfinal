@@ -19,9 +19,21 @@ if (process.env.SUPABASE_URL) {
   }
 }
 
+// The search-engine pages written with a ".html" canonical address also open at that address.
+const htmlLandingPages = [
+  "hotels-near-high-court",
+  "affordable-3-star-hotels-in-chennai",
+  "pet-friendly-stay-in-chennai",
+  "couple-friendly-hotels-near-chennai-central",
+  "best-budget-hotels-in-george-town-chennai",
+];
+
 const nextConfig = {
   reactStrictMode: true,
   images,
+  async rewrites() {
+    return htmlLandingPages.map((slug) => ({ source: `/${slug}.html`, destination: `/${slug}` }));
+  },
 };
 
 module.exports = nextConfig;

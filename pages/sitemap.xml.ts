@@ -1,6 +1,7 @@
 import type { GetServerSideProps } from "next";
 import { SITE_URL } from "../data/hotels";
 import { LANDING_PAGES } from "../data/landingPages";
+import { landingPath } from "../data/landingSeo";
 import { aggregateRooms } from "../data/rooms";
 import { getSiteHotels } from "../lib/siteHotels";
 
@@ -12,7 +13,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     ...STATIC_PATHS,
     ...hotels.map((h) => `/hotels/${h.slug}`),
     ...aggregateRooms(hotels).map((r) => `/rooms/${r.slug}`),
-    ...LANDING_PAGES.map((l) => `/${l.slug}`),
+    ...LANDING_PAGES.map((l) => landingPath(l.slug)),
   ];
   const urls = paths.map(
     (p) => `  <url><loc>${SITE_URL}${p === "/" ? "" : p}</loc></url>`

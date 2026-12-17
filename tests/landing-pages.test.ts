@@ -4,9 +4,9 @@ import { existsSync } from "node:fs";
 import { LANDING_PAGES } from "../data/landingPages";
 import { LANDING_SEO, LANDING_SEO_COMMON, landingJsonLd } from "../data/landingSeo";
 
-test("five landing pages with the requested addresses", () => {
+test("first set: five landing pages with the requested addresses", () => {
   assert.deepEqual(
-    LANDING_PAGES.map((p) => p.slug),
+    LANDING_PAGES.slice(0, 5).map((p) => p.slug),
     [
       "business-class-hotels-in-parrys-corner-chennai",
       "budget-hotels-in-parrys-corner-chennai",
@@ -18,6 +18,7 @@ test("five landing pages with the requested addresses", () => {
 });
 
 test("each page has its own heading, introduction and lead photo (no copies)", () => {
+  assert.equal(LANDING_PAGES.length, 10);
   for (const key of ["h1", "intro"] as const) {
     assert.equal(new Set(LANDING_PAGES.map((p) => p[key])).size, LANDING_PAGES.length, key);
   }
@@ -25,8 +26,11 @@ test("each page has its own heading, introduction and lead photo (no copies)", (
     assert.ok(p.faqs.length >= 3);
     assert.ok(p.photos.length >= 2 && p.photos[0].src === p.hero.src);
   }
-  const heroes = LANDING_PAGES.map((p) => p.hero.src);
-  assert.equal(new Set(heroes).size, heroes.length, "every page leads with a different photo");
+  // Within each set of five pages, every page leads with a different photo.
+  for (const set of [LANDING_PAGES.slice(0, 5), LANDING_PAGES.slice(5, 10)]) {
+    const heroes = set.map((p) => p.hero.src);
+    assert.equal(new Set(heroes).size, heroes.length, "every page in a set leads with a different photo");
+  }
 });
 
 test("every photo file exists and every photo has alt text", () => {
@@ -50,9 +54,11 @@ test("search block: every page has exactly the values from the owner's SEO docum
   assert.equal(LANDING_SEO["hotels-in-mannady-chennai"].title, "Best Hotels in Mannady, Chennai | Premium Hotel");
   assert.equal(LANDING_SEO_COMMON.author, "Al NOOR RESIDENCY ");
   assert.equal(LANDING_SEO_COMMON.contact, "booking@alnoorresidency.in");
+  const second = new Set(LANDING_PAGES.slice(5).map((p) => p.slug));
   for (const [slug, v] of Object.entries(LANDING_SEO)) {
-    assert.equal(v.canonical, `https://www.alnoorpalace.in/${slug}`);
-    assert.equal(v.jsonUrl, `https://www.alnoorpalace.in/${slug}/`);
+    // The second document writes its canonical addresses with .html; the first without.
+    assert.equal(v.canonical, `https://www.alnoorpalace.in/${slug}${second.has(slug) ? ".html" : ""}`);
+    assert.ok(v.jsonUrl.startsWith(`https://www.alnoorpalace.in/${slug}`) && v.jsonUrl.endsWith("/"));
   }
 });
 
@@ -68,4 +74,21 @@ test("structured data is the document's LocalBusiness block", () => {
   assert.equal(ld.openingHoursSpecification.dayOfWeek.length, 7);
   assert.deepEqual([ld.openingHoursSpecification.opens, ld.openingHoursSpecification.closes], ["00:00", "23:59"]);
   assert.equal(ld.telephone, "+91 96001 58529");
+});
+
+test("second set: the five pages and their values from the owner's document", () => {
+  assert.deepEqual(
+    LANDING_PAGES.slice(5).map((p) => p.slug),
+    ["hotels-near-high-court", "affordable-3-star-hotels-in-chennai", "pet-friendly-stay-in-chennai", "couple-friendly-hotels-near-chennai-central", "best-budget-hotels-in-george-town-chennai"]
+  );
+  assert.equal(LANDING_SEO["hotels-near-high-court"].title, "Best Hotels Near High Court | Hotels in Chennai ");
+  assert.equal(LANDING_SEO["hotels-near-high-court"].jsonUrl, "https://www.alnoorpalace.in/hotels-near-high-court.html/");
+  assert.equal(LANDING_SEO["affordable-3-star-hotels-in-chennai"].title, "Affordable 3 Star Hotels in Chennai | 3 Star Hotels");
+  assert.equal(LANDING_SEO["pet-friendly-stay-in-chennai"].title, "Pet Friendly Stay in Chennai | Pet Friendly Hotels");
+  assert.equal(LANDING_SEO["couple-friendly-hotels-near-chennai-central"].title, "Couple Friendly Hotels Near Chennai Central | Hotels for Couples");
+  assert.equal(LANDING_SEO["best-budget-hotels-in-george-town-chennai"].title, "Best Budget Hotels in George Town Chennai | Budget Hotels Chennai");
+  for (const slug of LANDING_PAGES.slice(5).map((p) => p.slug)) {
+    assert.equal(LANDING_SEO[slug].author, "Al NOOR RESIDENCY", "the second document has no trailing space");
+    assert.equal(LANDING_SEO[slug].twitterCreator, "Al NOOR RESIDENCY");
+  }
 });

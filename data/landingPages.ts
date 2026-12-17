@@ -288,6 +288,250 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
   },
+  // ---- Second set of five pages ("Al Noor path page" document)
+  {
+    slug: "hotels-near-high-court",
+    eyebrow: "Near the High Court, Chennai",
+    h1: "Hotels near High Court, Chennai",
+    tagline: "A comfortable room close to the Madras High Court and the High Court metro.",
+    intro:
+      "Al Noor Residency is on NSC Bose Road in Parrys Corner, close to the Madras High Court and the High Court metro station. Whether you are in Chennai for a hearing, a meeting or a short visit, you can rest in an air-conditioned room and keep the next day's travel short.",
+    hero: PHOTO.extraBed,
+    photos: [PHOTO.extraBed, PHOTO.entrance, PHOTO.corridor],
+    keywords: ["hotels near high court", "hotels near high court metro station"],
+    sections: [
+      {
+        heading: "Easy to get to, easy to leave",
+        paragraphs: [
+          "The hotel is a short ride from the High Court metro station and from Chennai Central railway station, about 12 minutes by the hotel's estimate (approximate; traffic varies). Parrys Corner's buses and autos are close by too.",
+        ],
+        bullets: [
+          "Close to the Madras High Court and the High Court metro station",
+          "Staff on hand at any hour for late arrivals and early departures",
+          "Air-conditioned rooms with an attached bathroom and hot water",
+          "Tea and coffee tray with an electric kettle in the room",
+        ],
+      },
+      {
+        heading: "Rooms for one, two or three",
+        paragraphs: [
+          "Choose a double room, or a room with a double bed and an extra single bed if you are travelling with a colleague or family member. Rooms have a wardrobe, a television and a work desk.",
+        ],
+      },
+      {
+        heading: "How to find us",
+        paragraphs: [
+          "Our rooms are on the second floor at 221/222, NSC Bose Road, above the shops. Look up from the street for the tall black \"ROOMS\" board with the Al Noor Residency name. If you cannot find it, call or WhatsApp us and the team will guide you.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is the hotel near the High Court metro station?",
+        a: "Yes. Al Noor Residency is in Parrys Corner, close to the High Court metro station and the Madras High Court. Check your exact route in Google Maps, as walking and travel times vary.",
+      },
+      {
+        q: "Can I check in late or leave early?",
+        a: "The team is available at all hours. Tell us your arrival or departure time when you book, or message us on WhatsApp, so we can plan for you.",
+      },
+      {
+        q: "How do I pay?",
+        a: "Reserve online and pay at the hotel on arrival. You can cancel online with your booking reference until your stay begins.",
+      },
+    ],
+  },
+  {
+    slug: "affordable-3-star-hotels-in-chennai",
+    eyebrow: "Parrys Corner, Chennai",
+    h1: "Comfortable, affordable hotel in Chennai",
+    tagline: "Clean rooms and a central location, without a big-hotel bill.",
+    intro:
+      "Al Noor Residency Business Class Hotel in Parrys Corner offers clean, comfortable rooms at budget-friendly rates, close to Chennai's business centres, metro and railway station. It suits families, business travellers and anyone who wants a central base.",
+    hero: PHOTO.reception,
+    photos: [PHOTO.reception, PHOTO.doubleSingle, PHOTO.teaTray],
+    keywords: ["affordable hotels in chennai", "business class hotel parrys"],
+    sections: [
+      {
+        heading: "What you get",
+        bullets: [
+          "Reception and lounge seating, with staff on hand",
+          "Clean air-conditioned rooms with a wardrobe and television",
+          "Attached bathroom with hot water and towels",
+          "Tea and coffee tray with bottled water in the room",
+        ],
+      },
+      {
+        heading: "Made for families and for work",
+        paragraphs: [
+          "Some rooms have a double bed with an extra single bed, so three people can share. A desk and chair in the room make it easy to answer emails or go through papers before a meeting.",
+        ],
+      },
+      {
+        heading: "Central, with easy connections",
+        paragraphs: [
+          "Parrys Corner connects easily to the High Court metro and to Chennai Central railway station, about 12 minutes away, and the city's business areas (approximate; traffic varies).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What kind of hotel is Al Noor Residency?",
+        a: "It is a business class hotel in Parrys Corner with air-conditioned rooms, attached bathrooms and reception staff. Call or WhatsApp us if you would like to know more before booking.",
+      },
+      {
+        q: "Is it suitable for families?",
+        a: "Yes. Some rooms have a double bed and an extra single bed. Call the hotel to confirm which room suits your group.",
+      },
+      {
+        q: "Can I cancel?",
+        a: "Yes. You can cancel online with your booking reference and phone number any time before your stay begins.",
+      },
+    ],
+  },
+  {
+    slug: "pet-friendly-stay-in-chennai",
+    eyebrow: "Parrys Corner, Chennai",
+    h1: "Pet friendly stay in Chennai",
+    tagline: "Travelling with your pet? Let us know first, and we will plan your stay.",
+    intro:
+      "If your pet is travelling with you, Al Noor Residency in Parrys Corner is a central base with parking, easy access to the city, and Marina Beach about 9 minutes away (approximate; traffic varies). Tell us about your pet before you book, so that we can confirm the arrangements for your stay.",
+    hero: PHOTO.bedFront,
+    photos: [PHOTO.bedFront, PHOTO.tvUnit, PHOTO.bathroom],
+    keywords: ["pet friendly stay in chennai", "dog friendly hotels in chennai"],
+    sections: [
+      {
+        heading: "Before you book",
+        paragraphs: [
+          "Please call or WhatsApp us before you reserve. Tell us what kind of pet you have and how many nights you plan to stay, and we will confirm what is possible and answer your questions about rooms and rules.",
+        ],
+      },
+      {
+        heading: "A comfortable base",
+        bullets: [
+          "Air-conditioned rooms with an attached bathroom",
+          "Room service and Wi-Fi",
+          "Parking facilities for your car",
+          "Marina Beach about 9 minutes away, and Chennai Central railway station about 12 minutes (approximate)",
+        ],
+      },
+      {
+        heading: "Easy booking",
+        paragraphs: [
+          "Choose your dates on the hotel page and pay at the hotel on arrival. If your plans change, you can cancel online until your stay begins.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Are pets allowed?",
+        a: "Please call or WhatsApp the hotel before you book. The team will confirm the arrangements for your pet and anything you need to know for your stay.",
+      },
+      {
+        q: "Is there parking?",
+        a: "Yes, the hotel has parking facilities. Ask the team when you book, so they can confirm a space for your visit.",
+      },
+      {
+        q: "How far is Marina Beach?",
+        a: "About 9 minutes, by the hotel's estimate. Traffic varies, so check your route in Google Maps.",
+      },
+    ],
+  },
+  {
+    slug: "couple-friendly-hotels-near-chennai-central",
+    eyebrow: "Near Chennai Central, Chennai",
+    h1: "Couple friendly hotels near Chennai Central",
+    tagline: "A private double room, a short ride from Chennai Central.",
+    intro:
+      "Al Noor Residency in Parrys Corner has private, clean air-conditioned double rooms about 12 minutes from Chennai Central railway station (approximate; traffic varies). Rooms open with key cards, so your stay stays private, and check-in is easy with a valid local ID.",
+    hero: PHOTO.wideRoom,
+    photos: [PHOTO.wideRoom, PHOTO.waterHeater, PHOTO.workDesk],
+    keywords: ["couple friendly hotels near chennai central", "hotels for couples near chennai central"],
+    sections: [
+      {
+        heading: "Private and comfortable",
+        bullets: [
+          "Clean air-conditioned double rooms",
+          "Key-card door locks, with CCTV in the corridors",
+          "Attached bathroom with a water heater",
+          "Television, tea and coffee tray, and a wardrobe in the room",
+        ],
+      },
+      {
+        heading: "Check-in",
+        paragraphs: [
+          "Check-in is quick with a valid local ID. Please carry a valid photo ID each, as hotels in India ask every guest for one. If you have a question about check-in, call or WhatsApp us before you travel.",
+        ],
+      },
+      {
+        heading: "Close to the station",
+        paragraphs: [
+          "From Parrys Corner, Chennai Central railway station is about 12 minutes away, and Marina Beach about 9 minutes (approximate; traffic varies). The High Court metro station is nearby.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How far is the hotel from Chennai Central?",
+        a: "About 12 minutes by the hotel's estimate. Traffic changes through the day, so check your route in Google Maps.",
+      },
+      {
+        q: "What ID do we need at check-in?",
+        a: "A valid photo ID for every guest. Check-in is easy with a local ID. Call or WhatsApp the hotel if you have questions before you travel.",
+      },
+      {
+        q: "Are the rooms private?",
+        a: "Yes. Each room has its own attached bathroom and a key-card door lock, and the corridors have CCTV.",
+      },
+    ],
+  },
+  {
+    slug: "best-budget-hotels-in-george-town-chennai",
+    eyebrow: "George Town, Chennai",
+    h1: "Best budget hotels in George Town, Chennai",
+    tagline: "A clean room in the middle of George Town, close to Parrys Corner.",
+    intro:
+      "Al Noor Residency is in the heart of George Town, on NSC Bose Road in Parrys Corner, close to Burma Bazaar and the High Court metro. If you are in the area for shopping, trade or work, you can end the day in a clean, comfortable, air-conditioned room at an affordable rate.",
+    hero: PHOTO.doubleSingle,
+    photos: [PHOTO.doubleSingle, PHOTO.entrance, PHOTO.extraBed],
+    keywords: ["hotels near george town chennai", "budget hotels in george town chennai"],
+    sections: [
+      {
+        heading: "In the middle of George Town",
+        paragraphs: [
+          "Parrys Corner is one of Chennai's busiest crossroads, with Burma Bazaar, the wholesale markets and the railway station all close by. The High Court metro station is nearby too.",
+        ],
+      },
+      {
+        heading: "Simple, clean and affordable",
+        bullets: [
+          "Clean air-conditioned rooms with a double bed",
+          "Rooms with an extra single bed for a third guest",
+          "Attached bathroom with hot water",
+          "Tea and coffee tray, wardrobe, television and desk",
+        ],
+      },
+      {
+        heading: "Getting here",
+        paragraphs: [
+          "Our rooms are on the second floor at 221/222, NSC Bose Road, above the shops. Look for the tall black \"ROOMS\" board with the Al Noor Residency name. Chennai Central is about 12 minutes away (approximate; traffic varies).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is the hotel in George Town?",
+        a: "Yes. Al Noor Residency is on NSC Bose Road in Parrys Corner, in George Town, close to Burma Bazaar. Check your exact route in Google Maps.",
+      },
+      {
+        q: "Can three people share a room?",
+        a: "Some rooms have a double bed and an extra single bed. Call or WhatsApp the hotel to confirm which room suits your group.",
+      },
+      {
+        q: "Do I pay online?",
+        a: "No. You reserve online and pay at the hotel when you arrive. You can cancel online until your stay begins.",
+      },
+    ],
+  },
 ];
 
 export const findLanding = (slug: string) => LANDING_PAGES.find((p) => p.slug === slug);
