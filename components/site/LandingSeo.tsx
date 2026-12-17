@@ -16,7 +16,7 @@ export default function LandingSeo({ slug }: { slug: string }) {
       <link rel="canonical" href={e.canonical} />
       <meta name="robots" content={C.robots} />
       <meta name="audience" content={C.audience} />
-      <meta name="author" content={C.author} />
+      <meta name="author" content={e.author ?? C.author} />
       <meta name="contact" content={C.contact} />
       <meta name="revisit-after" content={C.revisitAfter} />
       <meta name="language" content={C.language} />
@@ -28,7 +28,7 @@ export default function LandingSeo({ slug }: { slug: string }) {
       <meta name="twitter:site" content={C.twitterSite} />
       <meta name="twitter:title" content={e.twitterTitle} />
       <meta name="twitter:description" content={e.twitterDescription} />
-      <meta name="twitter:creator" content={C.twitterCreator} />
+      <meta name="twitter:creator" content={e.twitterCreator ?? C.twitterCreator} />
       <meta name="twitter:image" content={C.twitterImage} />
       <meta property="og:title" content={e.ogTitle} />
       <meta property="og:type" content={C.ogType} />

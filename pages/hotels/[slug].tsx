@@ -43,6 +43,7 @@ import { NEARBY, faqsFor, galleryFor, roomPhotos } from "../../data/hotelContent
 import { hotelPageJsonLd } from "../../data/seo";
 import { roomSlug } from "../../data/rooms";
 import { LANDING_PAGES } from "../../data/landingPages";
+import { landingPath } from "../../data/landingSeo";
 import { SITE_REVALIDATE_SECONDS, getHotelRedirect, getSiteHotels } from "../../lib/siteHotels";
 
 const AMENITY_ICONS: Record<string, typeof Wifi> = {
@@ -284,7 +285,7 @@ export default function HotelPage({ hotel, hotels }: { hotel: Hotel; hotels: Hot
                   <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {LANDING_PAGES.map((l) => (
                       <li key={l.slug}>
-                        <Link href={`/${l.slug}`} className="block border border-gold/20 px-4 py-3 text-[14px] text-on-surface transition-colors hover:border-gold/60 hover:text-gold-soft">
+                        <Link href={landingPath(l.slug)} className="block border border-gold/20 px-4 py-3 text-[14px] text-on-surface transition-colors hover:border-gold/60 hover:text-gold-soft">
                           {l.h1}
                         </Link>
                       </li>
