@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, ChevronRight, MapPin, Navigation, Phone } from "lucide-react";
 import LandingSeo from "../components/site/LandingSeo";
+import { landingPath } from "../data/landingSeo";
 import SiteHeader from "../components/site/SiteHeader";
 import SiteFooter from "../components/site/SiteFooter";
 import HotelGallery from "../components/site/HotelGallery";
@@ -152,7 +153,7 @@ export default function LandingPageView({ page, others, fromPrice, phone, lat, l
             <ul className="mt-4 space-y-2">
               {others.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/${o.slug}`} className="text-[15px] text-on-surface underline-offset-4 hover:text-gold-soft hover:underline">
+                  <Link href={landingPath(o.slug)} className="text-[15px] text-on-surface underline-offset-4 hover:text-gold-soft hover:underline">
                     {o.h1}
                   </Link>
                 </li>
