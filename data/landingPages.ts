@@ -343,10 +343,10 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     slug: "affordable-3-star-hotels-in-chennai",
     eyebrow: "Parrys Corner, Chennai",
-    h1: "Comfortable, affordable hotel in Chennai",
+    h1: "Affordable 3 star hotel in Chennai",
     tagline: "Clean rooms and a central location, without a big-hotel bill.",
     intro:
-      "Al Noor Residency Business Class Hotel in Parrys Corner offers clean, comfortable rooms at budget-friendly rates, close to Chennai's business centres, metro and railway station. It suits families, business travellers and anyone who wants a central base.",
+      "Al Noor Residency Business Class Hotel in Parrys Corner is a 3 star hotel offering clean, comfortable rooms at budget-friendly rates, close to Chennai's business centres, metro and railway station. It suits families, business travellers and anyone who wants a central base.",
     hero: PHOTO.reception,
     photos: [PHOTO.reception, PHOTO.doubleSingle, PHOTO.teaTray],
     keywords: ["affordable hotels in chennai", "business class hotel parrys"],
@@ -375,8 +375,8 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
     faqs: [
       {
-        q: "What kind of hotel is Al Noor Residency?",
-        a: "It is a business class hotel in Parrys Corner with air-conditioned rooms, attached bathrooms and reception staff. Call or WhatsApp us if you would like to know more before booking.",
+        q: "Is Al Noor Residency a 3 star hotel?",
+        a: "Yes. Al Noor Residency Business Class Hotel in Parrys Corner is a 3 star hotel, with air-conditioned rooms, attached bathrooms and reception staff. Call or WhatsApp us if you would like to know more before booking.",
       },
       {
         q: "Is it suitable for families?",
@@ -392,17 +392,17 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "pet-friendly-stay-in-chennai",
     eyebrow: "Parrys Corner, Chennai",
     h1: "Pet friendly stay in Chennai",
-    tagline: "Travelling with your pet? Let us know first, and we will plan your stay.",
+    tagline: "Bring your pet along. We will get your room ready.",
     intro:
-      "If your pet is travelling with you, Al Noor Residency in Parrys Corner is a central base with parking, easy access to the city, and Marina Beach about 9 minutes away (approximate; traffic varies). Tell us about your pet before you book, so that we can confirm the arrangements for your stay.",
+      "Al Noor Residency in Parrys Corner is pet friendly. It is a central base with parking, easy access to the city, and Marina Beach about 9 minutes away (approximate; traffic varies). Tell us about your pet when you book, so that we can arrange your room.",
     hero: PHOTO.bedFront,
     photos: [PHOTO.bedFront, PHOTO.tvUnit, PHOTO.bathroom],
     keywords: ["pet friendly stay in chennai", "dog friendly hotels in chennai"],
     sections: [
       {
-        heading: "Before you book",
+        heading: "Before you arrive",
         paragraphs: [
-          "Please call or WhatsApp us before you reserve. Tell us what kind of pet you have and how many nights you plan to stay, and we will confirm what is possible and answer your questions about rooms and rules.",
+          "Please call or WhatsApp us when you book. Tell us what kind of pet you are bringing and how many nights you plan to stay, so that we can arrange your room and answer any questions.",
         ],
       },
       {
@@ -424,7 +424,7 @@ export const LANDING_PAGES: LandingPage[] = [
     faqs: [
       {
         q: "Are pets allowed?",
-        a: "Please call or WhatsApp the hotel before you book. The team will confirm the arrangements for your pet and anything you need to know for your stay.",
+        a: "Yes, Al Noor Residency is pet friendly. Please tell us about your pet when you book, by call or WhatsApp, so that we can arrange your room.",
       },
       {
         q: "Is there parking?",
